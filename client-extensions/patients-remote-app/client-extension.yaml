@@ -1,0 +1,15 @@
+assemble:
+    - from: build/static
+      into: static
+patients-remote-app:
+    cssURLs:
+        - css/main.*.css
+    friendlyURLMapping: patients-remote-app
+    htmlElementName: patients-remote-app
+    instanceable: false
+    name: Patients List
+    portletCategoryName: category.client-extensions
+    type: customElement
+    urls:
+        - js/main.*.js
+    useESM: true

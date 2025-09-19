@@ -1,0 +1,15 @@
+assemble:
+    - from: build/static
+      into: static
+flights-info-app:
+    cssURLs:
+        - css/main.*.css
+    friendlyURLMapping: flights-info-app
+    htmlElementName: flights-info-app
+    instanceable: false
+    name: Flights Info
+    portletCategoryName: category.client-extensions
+    type: customElement
+    urls:
+        - js/main.*.js
+    useESM: true

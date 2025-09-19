@@ -1,0 +1,15 @@
+assemble:
+    - from: build/static
+      into: static
+react-image-gallery:
+    cssURLs:
+        - css/main.*.css
+    friendlyURLMapping: react-image-gallery
+    htmlElementName: react-image-gallery
+    instanceable: false
+    name: React Image Gallery
+    portletCategoryName: category.client-extensions
+    type: customElement
+    urls:
+        - js/main.*.js
+    useESM: true

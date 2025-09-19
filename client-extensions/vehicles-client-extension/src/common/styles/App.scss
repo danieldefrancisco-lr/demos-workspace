@@ -1,0 +1,315 @@
+.mmr-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Dos columnas en pantallas grandes */
+  min-height: 100vh;
+  background: var(--brand-color-2);
+  color: #fff;
+}
+
+.webcam-column,
+.button-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: linear-gradient(135deg, rgba(var(--brand-color-2-rgb), 0.9), rgba(var(--gray-200-rgb), 0.7));
+  border-radius: 10px;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+  margin: 20px; /* Añadimos un margen para separar las columnas en pantallas grandes */
+}
+
+.webcam-column > * + * {
+  margin-top: 20px;
+}
+
+.button-column > h2 {
+  font-size: 2em;
+  margin-bottom: 20px;
+  color: var(--gray-500);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.carImage {
+  width: 100%;
+  max-width: 200px;
+  border-radius: 8px;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+#ticketsListTitle {
+  font-size: large;
+}
+
+#ticketsList,
+#taxList,
+#smartTips {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.05);
+  width: 80%; /* Reducimos el ancho para dejar un poco de margen en los lados en pantallas más grandes */
+  text-align: center;
+}
+
+#ticketsList h3,
+#taxList h3,
+#smartTips h3 {
+  font-size: 1.5em;
+  margin-bottom: 15px;
+  color: var(--gray-400);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+#ticketsList h4,
+#ticketsList h5,
+#taxList h4,
+#taxList h5 {
+  margin: 5px 0;
+}
+
+#ticketsList h4 {
+  font-weight: bold;
+  color: #eee;
+}
+
+#ticketsList h5 {
+  color: #ccc;
+  font-size: 0.9em;
+}
+
+.pay-button {
+  background-color: var(--btn-primary-background-color, #0b5fff);
+  border-color: var(--btn-primary-border-color, #0b5fff);
+  color: var(--btn-primary-color, #fff);
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+}
+
+.pay-button:hover {
+  background-color: var(--brand-color-accent-darker, darkseagreen); /* Un tono más oscuro al pasar el ratón */
+}
+
+#taxList h4 {
+  font-weight: bold;
+  color: #eee;
+}
+
+#taxList h5 {
+  color: #bbb;
+  font-size: 0.85em;
+}
+
+#smartTips span {
+  display: block;
+  padding: 15px;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+  font-style: italic;
+  color: #ddd;
+}
+
+button {
+  background-color: var(--gray-500);
+  color: var(--brand-color-2);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background-color 0.3s ease;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+  background-color: var(--gray-400);
+}
+
+/* Media query para pantallas más pequeñas (móviles y tablets pequeñas) */
+@media (max-width: 768px) {
+  .mmr-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .webcam-column,
+  .button-column {
+    margin: 10px;
+    padding: 20px;
+    border-radius: 0;
+    box-shadow: none;
+    width: calc(100% - 20px); /* Asegura que la columna no exceda el ancho de la pantalla considerando el margen */
+    box-sizing: border-box; /* Incluye el padding y el borde en el cálculo del ancho */
+  }
+
+  #ticketsList,
+  #taxList,
+  #smartTips {
+    width: 95%; /* Ya estaba bien, pero asegurémonos de que no sea mayor que el ancho de la columna */
+    max-width: 100%; /* Añadimos un max-width para seguridad */
+    box-sizing: border-box; /* Asegura que el padding no aumente el ancho total */
+  }
+
+  .button-column > h2 {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    text-align: center; /* Centramos el título en la vista móvil */
+  }
+
+  .carImage {
+    max-width: 90%; /* Permite que la imagen se ajuste al ancho de la columna */
+    height: auto; /* Mantiene la proporción de la imagen */
+  }
+
+  button {
+    width: 100%; /* Haz que el botón ocupe todo el ancho de la columna */
+    max-width: 300px; /* Opcional: limita el ancho máximo del botón si se ve demasiado grande */
+  }
+
+  .webcam-column {
+    /* ... otros estilos de la columna webcam ... */
+    width: calc(100% - 20px); /* Asegurándonos de que la columna se ajuste */
+    box-sizing: border-box;
+  }
+
+  .webcam-column > div { /* Apuntamos directamente al contenedor del Webcam (si es un div) */
+    max-width: 100%;
+    width: 100%; /* Aseguramos que ocupe todo el ancho disponible */
+    height: auto !important; /* Importante para mantener la proporción si la altura está definida inline */
+  }
+
+  .webcam-column > video { /* Si Webcam renderiza un elemento <video> directamente */
+    max-width: 100%;
+    width: 100%;
+    height: auto !important;
+  }
+
+  /* Si la librería Webcam añade un div interno para el canvas o video */
+  .webcam-column > div > div {
+    max-width: 100%;
+    width: 100%;
+    height: auto !important;
+  }
+}
+
+.tickets-list-styled {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.ticket-card {
+  background-color: rgba(255, 255, 255, 0.15); /* Fondo ligeramente más destacado */
+  border-radius: 8px;
+  margin-bottom: 15px;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.1);
+  display: flex; /* Usamos Flexbox para alinear el motivo y la cantidad */
+  justify-content: space-between; /* Espacio entre los elementos */
+  align-items: center; /* Centrar verticalmente */
+  padding: 15px 20px;
+  transition: transform 0.2s ease-in-out; /* Pequeña animación al pasar el ratón */
+}
+
+.ticket-card:hover {
+  transform: translateY(-3px); /* Ligeramente hacia arriba al pasar el ratón */
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.ticket-reason h4 {
+  margin: 0;
+  color: #eee;
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+.ticket-amount {
+  background-color: var(--gray-500); /* Color de fondo para la cantidad */
+  color: var(--brand-color-2); /* Color del texto de la cantidad */
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 1em;
+}
+
+.ticket-amount span {
+  /* Opcional: si quieres añadir algún estilo extra al texto del span */
+}
+
+/* Estilos para pantallas más pequeñas (responsive) */
+@media (max-width: 768px) {
+  .ticket-card {
+    flex-direction: column; /* Apilar los elementos en pantallas pequeñas */
+    align-items: center; /* Alinear a la izquierda */
+  }
+
+  .ticket-amount {
+    margin-top: 10px; /* Espacio entre el motivo y la cantidad en móviles */
+  }
+}
+
+.taxes-list-styled {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.tax-card {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  margin-bottom: 15px;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.1);
+  padding: 15px 20px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.tax-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.tax-info h4 {
+  margin-top: 0;
+  margin-bottom: 5px;
+  color: #eee;
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+.tax-info p {
+  margin-bottom: 5px;
+  color: #ccc;
+  font-size: 0.9em;
+}
+
+.tax-status {
+  font-weight: bold;
+  color: var(--brand-color-accent, lightgreen); /* Puedes definir un color de acento */
+}
+
+.tax-due-date {
+  font-style: italic;
+  color: #ddd;
+}
+
+/* Estilos para pantallas más pequeñas (responsive) */
+@media (max-width: 768px) {
+  .tax-card {
+    padding: 15px;
+  }
+
+  .tax-info h4 {
+    font-size: 1em;
+  }
+
+  .tax-info p {
+    font-size: 0.85em;
+  }
+}

@@ -1,0 +1,15 @@
+assemble:
+    - from: build/static
+      into: static
+booking-engine-remote-app:
+    cssURLs:
+        - css/main.*.css
+    friendlyURLMapping: booking-engine-remote-app
+    htmlElementName: booking-engine-remote-app
+    instanceable: false
+    name: Booking Engine
+    portletCategoryName: category.client-extensions
+    type: customElement
+    urls:
+        - js/main.*.js
+    useESM: true

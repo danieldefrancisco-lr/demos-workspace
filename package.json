@@ -1,0 +1,22 @@
+{
+    "private": true,
+    "workspaces": {
+        "packages": [
+            "client-extensions\\booking-engine-remote-app",
+            "client-extensions\\create-orders-app",
+            "client-extensions\\create-product-form",
+            "client-extensions\\flights-info-app",
+            "client-extensions\\liferay-sample-custom-element-2",
+            "client-extensions\\liferay-sample-custom-element-3",
+            "client-extensions\\liferay-sample-custom-element-4",
+            "client-extensions\\liferay-sample-js-import-maps-entry",
+            "client-extensions\\mmr-client-extension",
+            "client-extensions\\order-graph-remote-app",
+            "client-extensions\\patients-remote-app",
+            "client-extensions\\react-image-gallery",
+            "client-extensions\\react-light-gallery",
+            "client-extensions\\vehicles-client-extension",
+            "themes\\classic-google-theme"
+        ]
+    }
+}

@@ -1,0 +1,5 @@
+Bundle-Name: Liferay Credit Checkout Step 
+Bundle-SymbolicName: com.liferay.credit.web
+Bundle-Version: 1.0.0
+Export-Package: com.liferay.credit.web.commerce.util
+Web-ContextPath: /credit-web

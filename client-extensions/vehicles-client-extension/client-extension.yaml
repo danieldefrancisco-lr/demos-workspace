@@ -1,0 +1,14 @@
+assemble:
+    - from: build/static
+      into: static
+vehicles-client-extension:
+    cssURLs:
+        - css/main.*.css
+    htmlElementName: vehicles-client-extension
+    instanceable: false
+    name: Vehicles App
+    portletCategoryName: category.client-extensions
+    type: customElement
+    urls:
+        - js/main.*.js
+    useESM: true
