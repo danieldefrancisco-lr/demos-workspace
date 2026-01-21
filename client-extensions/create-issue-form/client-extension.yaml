@@ -1,0 +1,15 @@
+assemble:
+    - from: build/static
+      into: static
+create-issue-form:
+    cssURLs:
+        - css/main.*.css
+    friendlyURLMapping: create-issue-form
+    htmlElementName: create-issue-form
+    instanceable: false
+    name: Create Issue Form
+    portletCategoryName: category.client-extensions
+    type: customElement
+    urls:
+        - js/main.*.js
+    useESM: true

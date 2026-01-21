@@ -1,0 +1,32 @@
+{
+	"cpu": 1,
+	"env": {
+		"COM_LIFERAY_LXC_DXP_DOMAINS": "webserver-lctbildemo-prd.lfr.cloud/",
+		"COM_LIFERAY_LXC_DXP_MAIN_DOMAIN": "webserver-lctbildemo-prd.lfr.cloud",
+		"CORS_ALLOWED_ORIGIN": "webserver-lctbildemo-prd.lfr.cloud"
+	},
+	"environments": {
+		"infra": {
+			"deploy": false
+		}
+	},
+	"id": "__PROJECT_ID__",
+	"kind": "Deployment",
+	"livenessProbe": {
+		"httpGet": {
+			"path": "/api/v1/search/status",
+			"port": 58081
+		}
+	},
+	"loadBalancer": {
+		"targetPort": 58081
+	},
+	"memory": 512,
+	"readinessProbe": {
+		"httpGet": {
+			"path": "/api/v1/search/status",
+			"port": 58081
+		}
+	},
+	"scale": 1
+}

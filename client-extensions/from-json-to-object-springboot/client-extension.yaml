@@ -1,0 +1,9 @@
+assemble:
+    - fromTask: bootJar
+
+from-json-to-object-action:
+    name: From JSON to Object Action
+    oAuth2ApplicationExternalReferenceCode: 42cf44bc-7643-b399-8443-44fb0913c55b
+    # This must match the @RequestMapping in your RestController
+    resourcePath: /object/action/1
+    type: objectAction

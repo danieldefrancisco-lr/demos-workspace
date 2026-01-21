@@ -1,0 +1,5 @@
+Bundle-Name: commerce-oib-invoice-step
+Bundle-SymbolicName: com.liferay.oib.invoice.step
+Bundle-Version: 1.0.0
+Liferay-JS-Config: /META-INF/resources/js/config.js
+Web-ContextPath: /commerce-oib-invoice-step

@@ -3,9 +3,11 @@
     "workspaces": {
         "packages": [
             "client-extensions\\booking-engine-remote-app",
+            "client-extensions\\create-issue-form",
             "client-extensions\\create-orders-app",
             "client-extensions\\create-product-form",
             "client-extensions\\flights-info-app",
+            "client-extensions\\liferay-sample-commerce-checkout-step",
             "client-extensions\\liferay-sample-custom-element-2",
             "client-extensions\\liferay-sample-custom-element-3",
             "client-extensions\\liferay-sample-custom-element-4",

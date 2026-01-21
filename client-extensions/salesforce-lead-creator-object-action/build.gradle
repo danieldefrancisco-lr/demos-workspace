@@ -1,0 +1,68 @@
+buildscript {
+	dependencies {
+		classpath group: "com.liferay", name: "com.liferay.gradle.plugins.defaults", version: "latest.release"
+        classpath group: "com.liferay", name: "com.liferay.gradle.plugins.workspace", version: "latest.release"
+		classpath group: "org.springframework.boot", name: "spring-boot-gradle-plugin", version: "3.2.1"
+	}
+
+	repositories {
+		mavenLocal()
+
+		maven {
+			url "https://repository-cdn.liferay.com/nexus/content/groups/public"
+		}
+	}
+}
+
+
+plugins {
+    // 1. Core Spring Boot Plugin - Defines the overall version (e.g., 3.2.5)
+    id 'org.springframework.boot' version '2.7.18' // <-- CRITICAL: Version must be specified here
+    
+    // 2. Dependency Management Plugin - Reads the version above and applies it
+    //    to all Spring Boot starters below (like spring-boot-starter-web).
+    id 'io.spring.dependency-management' version '1.1.4' 
+    
+    id 'java-library'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+    maven {
+		url "https://repository-cdn.liferay.com/nexus/content/groups/public"
+	}
+}
+
+dependencies {
+    // 3. Spring Boot Web Starter
+    // NOTICE: No version number here! The 'io.spring.dependency-management' plugin handles it.
+    implementation 'org.springframework.boot:spring-boot-starter-web' 
+
+    // 4. Google Cloud Authentication Library (Needs explicit version)
+    implementation 'com.google.auth:google-auth-library-oauth2-http:1.27.0'
+
+    // 5. JSON Utility (Needs explicit version)
+    implementation 'com.google.code.gson:gson:2.10.1' 
+
+    // Testing Dependencies
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    compileOnly 'org.projectlombok:lombok'
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    annotationProcessor 'org.projectlombok:lombok'
+    implementation group: "org.springframework.boot", name: "spring-boot-starter-oauth2-resource-server"
+    implementation group: "org.springframework.boot", name: "spring-boot-starter-actuator", version: "3.2.1"
+    implementation group: "org.springframework.boot", name: "spring-boot-starter-web"
+    implementation group: "org.springframework.boot", name: "spring-boot-starter-webflux"
+    implementation group: "com.liferay", name: "com.liferay.client.extension.util.spring.boot3", version: "latest.release"
+    implementation group: "com.liferay", name: "org.apache.commons.logging", version: "1.2.LIFERAY-PATCHED-2"
+}
+
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
